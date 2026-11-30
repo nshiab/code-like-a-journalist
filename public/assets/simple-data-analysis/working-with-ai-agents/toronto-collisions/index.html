@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vulnerable Road Users in Toronto Traffic Collisions (2014–2025)</title>
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <p class="eyebrow">Toronto Traffic Collisions Investigation · 2014–2025</p>
+        <h1>Vulnerable Road Users in Toronto Traffic Collisions (2014–2025)</h1>
+        <p class="lead">
+          How collisions involving pedestrians, cyclists, and motorcyclists changed over 12 full
+          calendar years, and how often they result in injury or death compared with other motor
+          vehicle collisions.
+        </p>
+
+        <dl class="meta-grid">
+          <div class="meta-item">
+            <dt>Author</dt>
+            <dd>
+              Nael Shiab (<a href="mailto:nael.shiab@gmail.com">nael.shiab@gmail.com</a>)
+            </dd>
+          </div>
+          <div class="meta-item">
+            <dt>Data sources</dt>
+            <dd>
+              <a
+                href="https://open.toronto.ca/dataset/police-annual-statistical-report-traffic-collisions/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Toronto Police Service Traffic Collisions</a
+              >
+              (City of Toronto Open Data, Nov. 23, 2026 refresh) ·
+              <a
+                href="https://torontops.maps.arcgis.com/sharing/rest/content/items/c0b17f1888544078bf650f3b8b04d35d/data"
+                target="_blank"
+                rel="noopener noreferrer"
+                >TPS Documentation (PDF)</a
+              >
+            </dd>
+          </div>
+          <div class="meta-item">
+            <dt>Last updated</dt>
+            <dd id="last-updated">November 30, 2026</dd>
+          </div>
+          <div class="meta-item">
+            <dt>AI models used</dt>
+            <dd>Gemini 4 Neon (Methodology, Data processing, Presentation)</dd>
+          </div>
+        </dl>
+      </header>
+
+      <main>
+        <section class="section-card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Summary of findings</h2>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-value">74.1%</div>
+              <div class="kpi-label">
+                Share of fatal collisions involving vulnerable road users among records with known
+                road-user groups. They were involved in <strong>4.7%</strong> of all collisions in
+                those records.
+              </div>
+            </div>
+            <div class="kpi-card kpi-blue">
+              <div class="kpi-value">+65.5%</div>
+              <div class="kpi-label">
+                Growth in cyclist collisions from 2019 (768) to 2025 (1,271), peaking at 1,342 in
+                2024
+              </div>
+            </div>
+            <div class="kpi-card kpi-plum">
+              <div class="kpi-value">82.5%</div>
+              <div class="kpi-label">
+                Pedestrian collisions resulting in injury or death (<strong>7.7×</strong> the 10.8%
+                rate of other motor vehicle collisions)
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value">29</div>
+              <div class="kpi-label">
+                Vulnerable road-user fatal collisions in 2025 — a 12-year low, down from 54 in 2018
+              </div>
+            </div>
+          </div>
+
+          <ul class="findings-list">
+            <li>
+              <strong>Cyclist collisions grew while pedestrian and motorcyclist collisions fell:</strong>
+              From 2014 to 2025, cyclist collisions rose 10.3% (1,152 to 1,271, and +65.5% above the
+              2019 low of 768). Over the same 12 years, pedestrian collisions declined 17.2% (1,928
+              to 1,596) and motorcyclist collisions dropped 43.3% (485 to 275). Without trip or
+              distance data, counts cannot separate ridership changes from per-trip risk.
+            </li>
+            <li>
+              <strong>Vulnerable road users were involved in 29 of Toronto's 39 fatal collisions in 2025.</strong>
+              That represents 74.4% of the city's fatal collisions that year. The annual count of
+              fatal collisions involving these groups peaked at 54 in 2018 and reached a 12-year
+              low in 2025.
+            </li>
+            <li>
+              <strong>Among records with known road-user groups, vulnerable road users were involved in 4.7% of all collisions and 74.1% of fatal collisions.</strong>
+              Across 784,238 collisions with known road-user flags (2014–2025), pedestrians,
+              cyclists, and motorcyclists appeared in 36,822 collisions (4.70%), 25.3% of
+              injury-or-fatal collisions (27,318 of 107,830), and 74.1% of fatal collisions (484 of
+              653; plus 5 fatal collisions with unknown road users).
+            </li>
+            <li>
+              <strong>Pedestrian and motorcyclist collisions are far more likely to be fatal:</strong>
+              82.5% of pedestrian collisions and 74.7% of cyclist collisions caused injury or death,
+              versus 10.8% of other motor vehicle collisions. Fatal collision rates reached 1.89%
+              for pedestrians (83.4× other collisions) and 1.76% for motorcyclists (77.8×), compared
+              with 0.27% for cyclists (11.8×) and 0.02% for other motor vehicle collisions.
+            </li>
+            <li>
+              <strong>Mapped collisions cluster downtown while mapped fatal collisions are more dispersed:</strong>
+              Among mapped vulnerable road-user collisions (33,915 of 36,822, or 92.1%), the top
+              five neighbourhoods are all downtown (led by Yonge-Bay Corridor with 860), and 899
+              intersections with 10+ collisions account for 48.6% of mapped totals. By contrast,
+              mapped fatal collisions (465 of 484, or 96.1%) peak in Wexford/Maryvale (13), Moss
+              Park (12), Tam O'Shanter-Sullivan (11), and Eglinton East (10).
+            </li>
+          </ul>
+        </section>
+
+        <section class="drawer-card" aria-labelledby="prep-heading">
+          <details class="drawer-details drawer-standalone">
+            <summary id="prep-heading">
+              <span class="drawer-summary-title">Data preparation</span>
+              <span class="drawer-summary-meta">2014–2025 scope, severity flags, and unknown records</span>
+            </summary>
+            <div class="drawer-body">
+              <p>
+                The analysis uses Toronto Police Service's occurrence-level Traffic Collisions
+                dataset (825,265 reported motor vehicle collisions from January 1, 2014 to June 30,
+                2026, excluding unfounded reports). Shared preparation rules apply to all three research
+                questions:
+              </p>
+              <ul class="prep-list">
+                <li>
+                  <strong>Complete calendar years only:</strong> Filtered to
+                  <strong>2014–2025</strong> (790,769 collisions), excluding 34,496 partial-year
+                  2026 records (January–June) so seasonal cycling and motorcycling peaks do not
+                  distort annual trends.
+                </li>
+                <li>
+                  <strong>Combined injury-or-fatal definition:</strong> Blank
+                  <code>FATALITIES</code> values are set to 0. A collision counts as
+                  <em>injury-or-fatal</em> when <code>INJURY_COLLISIONS = 'YES'</code> or
+                  <code>FATALITIES &gt; 0</code>, because 655 of the 658 fatal collisions in
+                  2014–2025 have <code>INJURY_COLLISIONS</code> marked <code>NO</code> or
+                  <code>None</code>.
+                </li>
+                <li>
+                  <strong>Inclusive road-user groups with deduplicated totals:</strong> Pedestrian,
+                  cyclist, and motorcyclist counts include every collision where that road user was
+                  present (212 collisions in 2014–2025 involved two vulnerable road-user types at
+                  once). The <em>Any vulnerable road user</em> row deduplicates overlapping records
+                  so each collision is counted once.
+                </li>
+                <li>
+                  <strong>Transparent handling of unknown road users:</strong> The 6,531 collisions
+                  (0.83%, including 5 fatal collisions) recorded as <code>N/R</code> or
+                  <code>None</code> across road-user fields are excluded from known-group shares and
+                  multiples and reported separately.
+                </li>
+              </ul>
+            </div>
+          </details>
+        </section>
+
+        <section class="section-card" aria-labelledby="q1-heading">
+          <h2 id="q1-heading">
+            Question 1: How have annual collisions involving pedestrians, cyclists, and
+            motorcyclists changed in Toronto from 2014 to 2025?
+          </h2>
+
+          <div class="question-answer">
+            <strong>Key answer:</strong> Cyclist collisions are the only vulnerable road-user
+            category higher in 2025 than before the pandemic — up <strong>+10.3%</strong> from 2014
+            and <strong>+65.5%</strong> from 2019 (peaking at 1,342 in 2024). Over 2014–2025,
+            pedestrian collisions declined <strong>17.2%</strong> and motorcyclist collisions fell
+            <strong>43.3%</strong>, while fatal collisions involving vulnerable road users reached a
+            12-year low of <strong>29</strong> in 2025.
+          </div>
+
+          <p>
+            Pedestrian and motorcyclist collisions fell in 2020 and 2021, while cyclist collisions
+            rose in both years. Pedestrian collisions rebounded partially from 1,061 in 2021 to
+            1,596 in 2025, while pedestrian injury-or-fatal collisions fell more sharply
+            (−30.1% from 1,610 in 2014 to 1,126 in
+            2025). Cyclist injury-or-fatal collisions climbed alongside total cyclist collisions
+            (567 in 2019 to 909 in 2025, peaking at 985 in 2024), whereas cyclist fatal collisions
+            stayed between 1 and 5 per year.
+          </p>
+
+          <div class="controls-bar" role="region" aria-label="Question 1 chart controls">
+            <div class="control-group" role="group" aria-label="Metric">
+              <span class="control-label">Metric</span>
+              <button type="button" class="btn-toggle" data-q1-metric="all" aria-pressed="true">
+                All collisions
+              </button>
+              <button
+                type="button"
+                class="btn-toggle"
+                data-q1-metric="injuryOrFatal"
+                aria-pressed="false"
+              >
+                Injury or fatal
+              </button>
+              <button type="button" class="btn-toggle" data-q1-metric="fatal" aria-pressed="false">
+                Fatal only
+              </button>
+            </div>
+
+            <div class="control-group" role="group" aria-label="Road users">
+              <span class="control-label">Groups</span>
+              <label class="chip-toggle">
+                <input type="checkbox" data-q1-group="Pedestrian" checked />
+                <span class="swatch" style="background: #c0392b"></span>
+                Pedestrian
+              </label>
+              <label class="chip-toggle">
+                <input type="checkbox" data-q1-group="Cyclist" checked />
+                <span class="swatch" style="background: #1f6fa8"></span>
+                Cyclist
+              </label>
+              <label class="chip-toggle">
+                <input type="checkbox" data-q1-group="Motorcyclist" checked />
+                <span class="swatch" style="background: #c2760a"></span>
+                Motorcyclist
+              </label>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <h3 class="chart-title" id="q1-chart-title">
+              Annual collisions involving vulnerable road users (2014–2025)
+            </h3>
+            <p class="chart-subtitle" id="q1-chart-subtitle">
+              Inclusive occurrence counts per calendar year.
+            </p>
+            <div class="chart-container" id="q1-chart"></div>
+            <p class="chart-caption">
+              Hover any point for exact annual counts. Counts reflect reported collisions rather
+              than per-trip risk because trip and distance data are not included in this dataset.
+            </p>
+          </div>
+
+          <div class="drawer-stack">
+            <details class="drawer-details">
+              <summary>
+                <span class="drawer-summary-title">Data tables — Period summary &amp; annual breakdown (2014–2025)</span>
+                <span class="drawer-summary-meta">Sortable tables</span>
+              </summary>
+              <div class="drawer-body">
+                <div class="table-block">
+                  <div class="table-heading">
+                    <h3>Period summary by road-user group (2014–2025)</h3>
+                    <span class="table-hint">Click any column header to sort</span>
+                  </div>
+                  <div class="table-scroll" id="q1-period-table"></div>
+                </div>
+
+                <div class="table-block">
+                  <div class="table-heading">
+                    <h3>Annual breakdown (2014–2025)</h3>
+                    <span class="table-hint">Click any column header to sort</span>
+                  </div>
+                  <div class="table-scroll" id="q1-annual-table"></div>
+                </div>
+              </div>
+            </details>
+
+            <details class="drawer-details methodology-details">
+              <summary>
+                <span class="drawer-summary-title">Methodology — Question 1</span>
+                <span class="drawer-summary-meta">Indicators, method, and limitations</span>
+              </summary>
+              <div class="drawer-body methodology-body">
+              <h4>Indicators</h4>
+              <ul>
+                <li>
+                  <strong>Annual collision count by road-user group:</strong> Reported collisions
+                  per calendar year (2014–2025) involving pedestrians, cyclists, motorcyclists, any
+                  vulnerable road user, and other motor vehicle collisions.
+                </li>
+                <li>
+                  <strong>Annual vulnerable road-user share:</strong> Percentage of each year's
+                  collisions with known road-user involvement that involved at least one pedestrian,
+                  cyclist, or motorcyclist.
+                </li>
+                <li>
+                  <strong>Period percentage changes:</strong> Percentage change in annual counts
+                  from 2014 to 2025 (full span) and from 2019 to 2025 (pre-pandemic baseline to
+                  latest full year).
+                </li>
+                <li>
+                  <strong>Annual injury-or-fatal and fatal collisions:</strong> Yearly severe
+                  outcome counts for each vulnerable road-user group.
+                </li>
+              </ul>
+
+              <h4>Method</h4>
+              <p>
+                Using the prepared 2014–2025 dataset (<code>OCC_YEAR</code>,
+                <code>PEDESTRIAN</code>, <code>BICYCLE</code>, <code>MOTORCYCLE</code>,
+                <code>INJURY_COLLISIONS</code>, and <code>FATALITIES</code>), collisions are
+                grouped by calendar year to calculate inclusive per-group counts, deduplicated
+                <em>Any vulnerable road user</em> counts, <em>Other motor vehicle collisions</em>,
+                and <em>Unknown road user</em> counts. Each year's vulnerable road-user share uses
+                collisions with known road-user flags as the denominator.
+              </p>
+
+              <h4>Limitations</h4>
+              <ul>
+                <li>
+                  <strong>No travel-volume denominator:</strong> The dataset records collision
+                  counts, not walking, cycling, or motorcycling trips or kilometres travelled, so it
+                  cannot separate ridership growth from changes in per-trip risk.
+                </li>
+                <li>
+                  <strong>Uneven missing road-user records by year:</strong> Collisions with
+                  <code>N/R</code> road-user flags peaked in 2018 (2,171 rows, 2.7%) and 2019 (1,358
+                  rows, 1.6%), which may slightly understate vulnerable road-user counts in those
+                  two years.
+                </li>
+                <li>
+                  <strong>External disruptions and reporting shifts:</strong> COVID-19 travel
+                  reductions sharply lowered 2020–2021 counts, and changes in police or Collision
+                  Reporting Centre reporting practices over 12 years may influence trends.
+                </li>
+              </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="q2-heading">
+          <h2 id="q2-heading">
+            Question 2: How often do collisions involving pedestrians, cyclists, and motorcyclists
+            result in injury or death compared with other motor vehicle collisions, and what share
+            of Toronto's fatal collisions involve them?
+          </h2>
+
+          <div class="question-answer">
+            <strong>Key answer:</strong> Among records with known road-user groups, vulnerable road
+            users were involved in <strong>4.70%</strong> of all collisions (36,822 of 784,238),
+            <strong>25.3%</strong> of injury-or-fatal collisions, and <strong>74.1%</strong> of fatal
+            collisions (484 of 653). Pedestrians were involved in <strong>57.0%</strong> of fatal
+            collisions in those records (372 collisions, with 377 deaths across those collisions).
+          </div>
+
+          <p>
+            When a collision involves a pedestrian or cyclist, injury or death is the norm rather
+            than the exception: <strong>82.5%</strong> of pedestrian collisions (7.7× other motor
+            vehicle collisions) and <strong>74.7%</strong> of cyclist collisions (6.9×) result in
+            injury or death, compared with <strong>10.8%</strong> of other motor vehicle collisions.
+            Motorcyclist collisions have a lower overall injury-or-fatal share
+            (<strong>37.5%</strong>, or 3.5×) but nearly match pedestrians in lethality:
+            <strong>1.76%</strong> of motorcyclist collisions are fatal (77.8×), compared with
+            <strong>1.89%</strong> for pedestrians (83.4×), <strong>0.27%</strong> for cyclists
+            (11.8×), and <strong>0.02%</strong> for other motor vehicle collisions.
+          </p>
+
+          <div class="controls-bar" role="region" aria-label="Question 2 chart controls">
+            <div class="control-group" role="group" aria-label="Comparison view">
+              <span class="control-label">View</span>
+              <button
+                type="button"
+                class="btn-toggle"
+                data-q2-view="injuryOrFatalRate"
+                aria-pressed="true"
+              >
+                Injury-or-fatal rate (%)
+              </button>
+              <button
+                type="button"
+                class="btn-toggle"
+                data-q2-view="fatalRate"
+                aria-pressed="false"
+              >
+                Fatal collision rate (%)
+              </button>
+              <button
+                type="button"
+                class="btn-toggle"
+                data-q2-view="shares"
+                aria-pressed="false"
+              >
+                Share of collisions vs. fatal collisions
+              </button>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <h3 class="chart-title" id="q2-chart-title">
+              Share of collisions resulting in injury or death (2014–2025)
+            </h3>
+            <p class="chart-subtitle" id="q2-chart-subtitle">
+              Percentage of each group's collisions involving injury or a fatality.
+            </p>
+            <div class="chart-container" id="q2-chart"></div>
+            <p class="chart-caption">
+              Multiples compare each group's rate against other motor vehicle collisions (10.8%
+              injury-or-fatal; 0.02% fatal). Excludes 6,531 unknown road-user rows from known-group
+              denominators (shown in the table below).
+            </p>
+          </div>
+
+          <div class="drawer-stack">
+            <details class="drawer-details">
+              <summary>
+                <span class="drawer-summary-title">Data table — Severity and fatality share (2014–2025)</span>
+                <span class="drawer-summary-meta">Sortable table</span>
+              </summary>
+              <div class="drawer-body">
+                <div class="table-block">
+                  <div class="table-heading">
+                    <h3>Severity and fatality share by road-user group (2014–2025)</h3>
+                    <span class="table-hint">Click any column header to sort</span>
+                  </div>
+                  <div class="table-scroll" id="q2-severity-table"></div>
+                </div>
+              </div>
+            </details>
+
+            <details class="drawer-details methodology-details">
+              <summary>
+                <span class="drawer-summary-title">Methodology — Question 2</span>
+                <span class="drawer-summary-meta">Indicators, method, and limitations</span>
+              </summary>
+              <div class="drawer-body methodology-body">
+              <h4>Indicators</h4>
+              <ul>
+                <li>
+                  <strong>Injury-or-fatal collision rate:</strong> Percentage of each group's
+                  2014–2025 collisions resulting in personal injury or at least one fatality.
+                </li>
+                <li>
+                  <strong>Fatal collision rate and fatalities:</strong> Percentage of each group's
+                  collisions resulting in at least one death within 30 days, alongside total
+                  associated deaths.
+                </li>
+                <li>
+                  <strong>Share of collisions vs. share of harm:</strong> Each group's share of all
+                  known-group collisions (784,238) compared with its share of injury-or-fatal
+                  collisions (107,830) and fatal collisions (653).
+                </li>
+                <li>
+                  <strong>Relative rate multiple:</strong> Ratio of each vulnerable road-user
+                  group's injury-or-fatal rate and fatal rate to those of other motor vehicle
+                  collisions.
+                </li>
+              </ul>
+
+              <h4>Method</h4>
+              <p>
+                Across the prepared 2014–2025 table, collisions, injury-or-fatal collisions, fatal
+                collisions, and fatalities are summed for each inclusive vulnerable road-user group,
+                the deduplicated <em>Any vulnerable road user</em> group,
+                <em>Other motor vehicle collisions</em>, and <em>Unknown road user</em> rows.
+                Known-group shares and rate multiples exclude the 6,531 unknown rows (including 5
+                fatal collisions) from the denominator while displaying them in the table.
+              </p>
+
+              <h4>Limitations</h4>
+              <ul>
+                <li>
+                  <strong>Occurrence-level involvement, not person-level victim role:</strong> Flags
+                  show that a pedestrian, cyclist, or motorcyclist was involved in a collision, not
+                  necessarily that they were the person injured or killed (person-level roles are
+                  tracked separately in Toronto Police Service's Killed or Seriously Injured
+                  dataset).
+                </li>
+                <li>
+                  <strong>No injury severity scale or injured-person count:</strong>
+                  <code>INJURY_COLLISIONS</code> is a yes/no occurrence flag that does not separate
+                  minor from major injuries or count how many people were injured.
+                </li>
+                <li>
+                  <strong>Differential reporting of minor collisions:</strong> Minor non-injury
+                  pedestrian and cyclist collisions are less likely to be reported to police than
+                  minor automobile property-damage crashes, which can raise the observed injury rate
+                  among reported vulnerable road-user collisions.
+                </li>
+                <li>
+                  <strong>Overlapping road-user flags:</strong> Because 212 collisions involve two
+                  vulnerable road-user types, individual pedestrian, cyclist, and motorcyclist
+                  totals sum to slightly more than the deduplicated
+                  <em>Any vulnerable road user</em> total.
+                </li>
+              </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="section-card" aria-labelledby="q3-heading">
+          <h2 id="q3-heading">
+            Question 3: Where in Toronto do vulnerable road-user collisions and fatal collisions
+            concentrate (2014–2025)?
+          </h2>
+
+          <div class="question-answer">
+            <strong>Key answer:</strong> Overall vulnerable road-user collisions cluster heavily
+            downtown — the top five neighbourhoods (led by <strong>Yonge-Bay Corridor</strong> with
+            860) account for <strong>11.8%</strong> of mapped collisions but just
+            <strong>4.9%</strong> of mapped fatal collisions. Mapped fatal collisions are more
+            dispersed, with the highest counts in <strong>Wexford/Maryvale (13)</strong>,
+            <strong>Moss Park (12)</strong>, <strong>Tam O'Shanter-Sullivan (11)</strong>, and
+            <strong>Eglinton East (10)</strong>.
+          </div>
+
+          <p>
+            Of 36,822 vulnerable road-user collisions in 2014–2025, <strong>33,915 (92.1%)</strong>
+            have mapped Toronto coordinates (2,907 are <code>NSA</code>); among fatal vulnerable
+            road-user collisions, <strong>465 of 484 (96.1%)</strong> are mapped across 434 snapped
+            intersections. Across all 7,674 mapped intersections with at least one vulnerable
+            road-user collision, just <strong>899 intersections</strong> with 10 or more collisions
+            account for <strong>48.6%</strong> of mapped totals (16,490 collisions).
+          </p>
+
+          <div class="controls-bar" role="region" aria-label="Question 3 map controls">
+            <div class="control-group" role="group" aria-label="Map layer">
+              <span class="control-label">Layer</span>
+              <button type="button" class="btn-toggle" data-q3-layer="fatal" aria-pressed="true">
+                Fatal VRU collisions (465)
+              </button>
+              <button
+                type="button"
+                class="btn-toggle"
+                data-q3-layer="hotspots"
+                aria-pressed="false"
+              >
+                High-volume intersections (899)
+              </button>
+            </div>
+
+            <div class="control-group" role="group" aria-label="Map road users">
+              <span class="control-label">Groups</span>
+              <label class="chip-toggle">
+                <input type="checkbox" data-q3-group="Pedestrian" checked />
+                <span class="swatch" style="background: #c0392b"></span>
+                Pedestrian
+              </label>
+              <label class="chip-toggle">
+                <input type="checkbox" data-q3-group="Cyclist" checked />
+                <span class="swatch" style="background: #1f6fa8"></span>
+                Cyclist
+              </label>
+              <label class="chip-toggle">
+                <input type="checkbox" data-q3-group="Motorcyclist" checked />
+                <span class="swatch" style="background: #c2760a"></span>
+                Motorcyclist
+              </label>
+              <button type="button" class="btn-toggle" id="q3-reset-view">Reset view</button>
+            </div>
+          </div>
+
+          <div class="map-shell">
+            <div class="map-header-row">
+              <div>
+                <h3 class="chart-title" id="q3-map-title">
+                  Mapped fatal collisions involving vulnerable road users (2014–2025)
+                </h3>
+                <p class="chart-subtitle" id="q3-map-subtitle">
+                  Each point is offset to the nearest road intersection. Click any circle for
+                  details.
+                </p>
+              </div>
+                <span class="map-status" id="q3-map-status">The map loads online in a browser with WebGL support.</span>
+            </div>
+
+            <div
+              class="map-canvas"
+              id="q3-map"
+              role="region"
+              aria-label="Interactive map of Toronto vulnerable road-user collisions"
+            ></div>
+
+            <div class="map-legend" id="q3-map-legend"></div>
+
+            <p class="chart-caption">
+              Coordinates are offset by Toronto Police Service to the nearest road intersection for
+              privacy. Excludes 2,907 unmapped <code>NSA</code> vulnerable road-user collisions (19
+              fatal). Interactive map powered by MapLibre GL JS and OpenFreeMap.
+            </p>
+          </div>
+
+          <div class="drawer-stack">
+            <details class="drawer-details">
+              <summary>
+                <span class="drawer-summary-title">Data table — All 158 Toronto neighbourhoods (2014–2025)</span>
+                <span class="drawer-summary-meta">Sortable table</span>
+              </summary>
+              <div class="drawer-body">
+                <div class="table-block">
+                  <div class="table-heading">
+                    <h3>Mapped vulnerable road-user collisions by neighbourhood (2014–2025)</h3>
+                    <span class="table-hint">Click any column header to sort</span>
+                  </div>
+                  <div class="table-scroll" id="q3-neighbourhood-table"></div>
+                </div>
+              </div>
+            </details>
+
+            <details class="drawer-details methodology-details">
+              <summary>
+                <span class="drawer-summary-title">Methodology — Question 3</span>
+                <span class="drawer-summary-meta">Indicators, method, and limitations</span>
+              </summary>
+              <div class="drawer-body methodology-body">
+                <h4>Indicators</h4>
+                <ul>
+                  <li>
+                    <strong>Mapped vulnerable road-user collisions by neighbourhood:</strong> Count
+                    of mapped 2014–2025 collisions, pedestrian/cyclist/motorcyclist breakdowns,
+                    injury-or-fatal collisions, fatal collisions, fatalities, and fatal rate (%)
+                    across all 158 Toronto neighbourhoods.
+                  </li>
+                  <li>
+                    <strong>High-volume snapped intersections:</strong> Snapped intersection
+                    coordinates with at least 10 vulnerable road-user collisions in 2014–2025 (899
+                    intersections accounting for 48.6% of mapped collisions).
+                  </li>
+                  <li>
+                    <strong>Mapped fatal vulnerable road-user occurrences:</strong> All 465 mapped
+                    fatal collisions involving at least one pedestrian, cyclist, or motorcyclist,
+                    grouped by road-user involvement.
+                  </li>
+                </ul>
+
+                <h4>Method</h4>
+                <p>
+                  Filtered 2014–2025 vulnerable road-user collisions to mapped records
+                  (<code>LONG_WGS84 != 0</code>, <code>LAT_WGS84 != 0</code>, and
+                  <code>HOOD_158 != 'NSA'</code>), excluding 2,907 unmapped <code>NSA</code> rows
+                  (including 19 fatal collisions). Aggregated mapped records by
+                  <code>NEIGHBOURHOOD_158</code> and by rounded coordinates (5 decimal places, ~1 m)
+                  to identify intersections with 10 or more collisions, while preserving all 465
+                  mapped fatal occurrences as GeoJSON features for interactive filtering and
+                  intersection-level popups.
+                </p>
+
+                <h4>Limitations</h4>
+                <ul>
+                  <li>
+                    <strong>Unmapped <code>NSA</code> records excluded:</strong> 2,907 vulnerable
+                    road-user collisions (7.9%) and 19 fatal collisions (3.9%) have no Toronto
+                    coordinates and cannot be mapped or assigned to a neighbourhood.
+                  </li>
+                  <li>
+                    <strong>Privacy offsetting to nearest intersection:</strong> Locations represent
+                    approximate intersections rather than exact crash addresses, and mid-block
+                    incidents can accumulate at nearby intersections.
+                  </li>
+                  <li>
+                    <strong>Unnormalized counts:</strong> Neighbourhood and intersection totals
+                    reflect crash frequency rather than per-capita or per-trip risk, and are higher
+                    in densely trafficked downtown areas and large suburban neighbourhoods.
+                  </li>
+                  <li>
+                    <strong>Boundary intersections:</strong> Intersections on neighbourhood
+                    boundaries display one deterministic neighbourhood label per snapped coordinate.
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Contains information licensed under the
+          <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.
+        </p>
+        <p>
+          Project set up with the
+          <a
+            href="https://github.com/nshiab/setup-data-project"
+            target="_blank"
+            rel="noopener noreferrer"
+            >setup-data-project skill</a
+          >. Data processed and analyzed with the
+          <a
+            href="https://github.com/nshiab/simple-data-analysis"
+            target="_blank"
+            rel="noopener noreferrer"
+            >simple-data-analysis TypeScript library</a
+          >.
+        </p>
+      </footer>
+    </div>
+
+    <script src="./vendor/d3.min.js"></script>
+    <script src="./vendor/plot.umd.min.js"></script>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+    <script type="module">
+      import {
+        Map,
+        NavigationControl,
+        Popup,
+      } from "https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.mjs";
+
+      const siteData = window.SITE_DATA;
+      const mapEl = document.getElementById("q3-map");
+
+      if (siteData && siteData.spatial && mapEl) {
+        const TORONTO_CENTER = [-79.3832, 43.7001];
+        const TORONTO_ZOOM = 10.5;
+
+        const state = {
+          layer: "fatal",
+          groups: new Set(["Pedestrian", "Cyclist", "Motorcyclist"]),
+        };
+
+        const titleEl = document.getElementById("q3-map-title");
+        const subtitleEl = document.getElementById("q3-map-subtitle");
+        const statusEl = document.getElementById("q3-map-status");
+        const legendEl = document.getElementById("q3-map-legend");
+
+        const map = new Map({
+          container: "q3-map",
+          style: "https://tiles.openfreemap.org/styles/liberty",
+          center: TORONTO_CENTER,
+          zoom: TORONTO_ZOOM,
+          attributionControl: true,
+        });
+
+        map.addControl(new NavigationControl({ showCompass: false }), "top-right");
+
+        const popup = new Popup({ closeButton: true, maxWidth: "300px" });
+
+        function formatInt(n) {
+          return Number(n).toLocaleString("en-CA");
+        }
+
+        function getActiveFatalFilter() {
+          const clauses = [];
+          if (state.groups.has("Pedestrian")) clauses.push(["==", ["get", "isPedestrian"], 1]);
+          if (state.groups.has("Cyclist")) clauses.push(["==", ["get", "isCyclist"], 1]);
+          if (state.groups.has("Motorcyclist")) clauses.push(["==", ["get", "isMotorcyclist"], 1]);
+          if (clauses.length === 0) return ["==", ["get", "fatalities"], -1];
+          return ["any", ...clauses];
+        }
+
+        function matchesFatalGroups({ properties }) {
+          return (
+            (state.groups.has("Pedestrian") && properties.isPedestrian === 1) ||
+            (state.groups.has("Cyclist") && properties.isCyclist === 1) ||
+            (state.groups.has("Motorcyclist") && properties.isMotorcyclist === 1)
+          );
+        }
+
+        function getHotspotCountExpression() {
+          const terms = [];
+          if (state.groups.has("Pedestrian")) terms.push(["get", "pedestrianCollisions"]);
+          if (state.groups.has("Cyclist")) terms.push(["get", "cyclistCollisions"]);
+          if (state.groups.has("Motorcyclist")) terms.push(["get", "motorcyclistCollisions"]);
+          if (terms.length === 0) return ["literal", 0];
+          if (terms.length === 3) return ["get", "anyVruCollisions"];
+          if (terms.length === 1) return terms[0];
+          const overlap = state.groups.has("Pedestrian")
+            ? state.groups.has("Cyclist") ? "pedestrianCyclistOverlap" : "pedestrianMotorcyclistOverlap"
+            : "cyclistMotorcyclistOverlap";
+          return ["-", ["+", ...terms], ["get", overlap]];
+        }
+
+        function updateLegendAndHeader() {
+          const fatalFeatures = siteData.spatial.fatalVruGeoJson.features;
+          const hotspotFeatures = siteData.spatial.hotspotIntersectionsGeoJson.features;
+
+          if (state.layer === "fatal") {
+            const matching = fatalFeatures.filter(matchesFatalGroups).length;
+
+            if (titleEl) {
+              titleEl.textContent =
+                "Mapped fatal collisions involving vulnerable road users (2014–2025)";
+            }
+            if (subtitleEl) {
+              subtitleEl.textContent =
+                "Each point is offset to the nearest road intersection. Larger circles mark intersections with two or more fatal collisions across all groups. Click any circle for details.";
+            }
+            if (statusEl) {
+              statusEl.textContent = `${formatInt(matching)} mapped fatal collisions`;
+            }
+
+            if (legendEl) {
+              const items = [
+                { color: "#c0392b", label: "Pedestrian" },
+                { color: "#1f6fa8", label: "Cyclist" },
+                { color: "#c2760a", label: "Motorcyclist" },
+                { color: "#7a2048", label: "Multiple VRU types" },
+              ];
+              legendEl.replaceChildren(
+                ...items.map((item) => {
+                  const span = document.createElement("span");
+                  span.className = "legend-item";
+                  const dot = document.createElement("span");
+                  dot.className = "legend-dot";
+                  dot.style.background = item.color;
+                  span.append(dot, document.createTextNode(item.label));
+                  return span;
+                }),
+              );
+            }
+          } else {
+            const matching = hotspotFeatures.filter((f) => {
+              const p = f.properties;
+              const sum =
+                (state.groups.has("Pedestrian") ? p.pedestrianCollisions : 0) +
+                (state.groups.has("Cyclist") ? p.cyclistCollisions : 0) +
+                (state.groups.has("Motorcyclist") ? p.motorcyclistCollisions : 0);
+              return sum > 0;
+            }).length;
+
+            if (titleEl) {
+              titleEl.textContent =
+                "High-volume vulnerable road-user intersections (10+ collisions, 2014–2025)";
+            }
+            if (subtitleEl) {
+              subtitleEl.textContent =
+                "The map shows intersections with 10 or more collisions across all groups. Circle size and colour reflect the count for the selected groups. Click any circle for details.";
+            }
+            if (statusEl) {
+              statusEl.textContent = `${formatInt(matching)} of 899 high-volume intersections`;
+            }
+
+            if (legendEl) {
+              const minimum = state.groups.size === 3 ? 10 : 1;
+              const items = [
+                { color: "#f3b05a", label: `Lower volume (${minimum}–19)` },
+                { color: "#d9622b", label: "Moderate (20–34)" },
+                { color: "#9e1c20", label: "Highest volume (35–66)" },
+              ];
+              legendEl.replaceChildren(
+                ...items.map((item) => {
+                  const span = document.createElement("span");
+                  span.className = "legend-item";
+                  const dot = document.createElement("span");
+                  dot.className = "legend-dot";
+                  dot.style.background = item.color;
+                  span.append(dot, document.createTextNode(item.label));
+                  return span;
+                }),
+              );
+            }
+          }
+        }
+
+        function applyMapState() {
+          if (!map.getLayer("vru-fatal-layer") || !map.getLayer("vru-hotspot-layer")) return;
+
+          const showFatal = state.layer === "fatal";
+          map.setLayoutProperty("vru-fatal-layer", "visibility", showFatal ? "visible" : "none");
+          map.setLayoutProperty("vru-hotspot-layer", "visibility", showFatal ? "none" : "visible");
+
+          map.setFilter("vru-fatal-layer", getActiveFatalFilter());
+
+          const countExpr = getHotspotCountExpression();
+          map.setFilter("vru-hotspot-layer", [">", countExpr, 0]);
+          map.setPaintProperty("vru-hotspot-layer", "circle-radius", [
+            "interpolate",
+            ["linear"],
+            countExpr,
+            1,
+            3.5,
+            10,
+            5,
+            25,
+            8.5,
+            45,
+            12.5,
+            66,
+            16,
+          ]);
+          map.setPaintProperty("vru-hotspot-layer", "circle-color", [
+            "step",
+            countExpr,
+            "#f3b05a",
+            20,
+            "#d9622b",
+            35,
+            "#9e1c20",
+          ]);
+
+          popup.remove();
+          updateLegendAndHeader();
+        }
+
+        map.on("load", () => {
+          map.addSource("vru-fatal", {
+            type: "geojson",
+            data: siteData.spatial.fatalVruGeoJson,
+          });
+
+          map.addSource("vru-hotspots", {
+            type: "geojson",
+            data: siteData.spatial.hotspotIntersectionsGeoJson,
+          });
+
+          map.addLayer({
+            id: "vru-hotspot-layer",
+            type: "circle",
+            source: "vru-hotspots",
+            layout: { visibility: "none" },
+            paint: {
+              "circle-opacity": 0.78,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-width": 1,
+            },
+          });
+
+          map.addLayer({
+            id: "vru-fatal-layer",
+            type: "circle",
+            source: "vru-fatal",
+            layout: { visibility: "visible" },
+            paint: {
+              "circle-radius": [
+                "case",
+                [">=", ["get", "intersectionFatalCount"], 3],
+                9,
+                [">=", ["get", "intersectionFatalCount"], 2],
+                7.5,
+                5.5,
+              ],
+              "circle-color": [
+                "match",
+                ["get", "roadUserGroup"],
+                "Pedestrian",
+                "#c0392b",
+                "Cyclist",
+                "#1f6fa8",
+                "Motorcyclist",
+                "#c2760a",
+                "#7a2048",
+              ],
+              "circle-opacity": 0.88,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-width": 1.4,
+            },
+          });
+
+          map.on("mouseenter", "vru-fatal-layer", () => {
+            map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", "vru-fatal-layer", () => {
+            map.getCanvas().style.cursor = "";
+          });
+          map.on("mouseenter", "vru-hotspot-layer", () => {
+            map.getCanvas().style.cursor = "pointer";
+          });
+          map.on("mouseleave", "vru-hotspot-layer", () => {
+            map.getCanvas().style.cursor = "";
+          });
+
+          map.on("click", "vru-fatal-layer", (e) => {
+            const clicked = e.features?.[0];
+            if (!clicked) return;
+
+            const features = siteData.spatial.fatalVruGeoJson.features.filter(
+              (feature) => feature.properties.intersectionKey === clicked.properties.intersectionKey &&
+                matchesFatalGroups(feature),
+            );
+            if (!features.length) return;
+            const coords = features[0].geometry.coordinates.slice();
+            const firstProps = features[0].properties;
+            const totalDeaths = features.reduce(
+              (sum, f) => sum + Number(f.properties.fatalities || 0),
+              0,
+            );
+
+            const box = document.createElement("div");
+            box.className = "map-popup";
+
+            const heading = document.createElement("h4");
+            heading.textContent = firstProps.neighbourhood;
+            box.appendChild(heading);
+
+            const summaryP = document.createElement("p");
+            summaryP.textContent =
+              features.length === 1
+                ? `1 fatal collision (${totalDeaths} ${totalDeaths === 1 ? "death" : "deaths"}) at this snapped intersection`
+                : `${features.length} fatal collisions (${totalDeaths} deaths) at this snapped intersection`;
+            box.appendChild(summaryP);
+
+            const list = document.createElement("ul");
+            const sorted = [...features].sort(
+              (a, b) => Number(b.properties.year) - Number(a.properties.year),
+            );
+            for (const f of sorted) {
+              const p = f.properties;
+              const li = document.createElement("li");
+              li.textContent = `${p.month} ${p.year} — ${p.involvedLabel} involved (${p.fatalities} ${
+                Number(p.fatalities) === 1 ? "death" : "deaths"
+              } in the collision)`;
+              list.appendChild(li);
+            }
+            box.appendChild(list);
+
+            const note = document.createElement("p");
+            note.className = "map-popup-note";
+            note.textContent = "Approximate location offset to nearest intersection.";
+            box.appendChild(note);
+
+            popup.setLngLat(coords).setDOMContent(box).addTo(map);
+          });
+
+          map.on("click", "vru-hotspot-layer", (e) => {
+            const feature = e.features && e.features[0];
+            if (!feature) return;
+
+            const coords = feature.geometry.coordinates.slice();
+            const p = feature.properties;
+
+            const box = document.createElement("div");
+            box.className = "map-popup";
+
+            const heading = document.createElement("h4");
+            heading.textContent = p.neighbourhood;
+            box.appendChild(heading);
+
+            const summaryP = document.createElement("p");
+            summaryP.textContent = `${formatInt(p.anyVruCollisions)} vulnerable road-user collisions across all groups (2014–2025)`;
+            box.appendChild(summaryP);
+
+            const list = document.createElement("ul");
+            const rows = [
+              `Pedestrian: ${formatInt(p.pedestrianCollisions)}`,
+              `Cyclist: ${formatInt(p.cyclistCollisions)}`,
+              `Motorcyclist: ${formatInt(p.motorcyclistCollisions)}`,
+              `Injury or fatal: ${formatInt(p.anyVruInjuryOrFatal)}`,
+              `Fatal collisions: ${formatInt(p.anyVruFatal)} (${formatInt(p.anyVruFatalities)} deaths)`,
+            ];
+            for (const text of rows) {
+              const li = document.createElement("li");
+              li.textContent = text;
+              list.appendChild(li);
+            }
+            box.appendChild(list);
+
+            const note = document.createElement("p");
+            note.className = "map-popup-note";
+            note.textContent = "Approximate location offset to nearest intersection.";
+            box.appendChild(note);
+
+            popup.setLngLat(coords).setDOMContent(box).addTo(map);
+          });
+
+          applyMapState();
+        });
+
+        document.querySelectorAll("[data-q3-layer]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.layer = btn.getAttribute("data-q3-layer");
+            document.querySelectorAll("[data-q3-layer]").forEach((other) => {
+              other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+            });
+            applyMapState();
+          });
+        });
+
+        document.querySelectorAll("[data-q3-group]").forEach((input) => {
+          input.addEventListener("change", () => {
+            const group = input.getAttribute("data-q3-group");
+            if (input.checked) {
+              state.groups.add(group);
+            } else {
+              state.groups.delete(group);
+            }
+            applyMapState();
+          });
+        });
+
+        const resetBtn = document.getElementById("q3-reset-view");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            map.flyTo({ center: TORONTO_CENTER, zoom: TORONTO_ZOOM, duration: 600 });
+          });
+        }
+
+      }
+    </script>
+  </body>
+</html>

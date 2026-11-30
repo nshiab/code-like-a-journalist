@@ -34,7 +34,7 @@ changes. Lessons should use unversioned setup commands so learners receive the
 current compatible packages selected by `setup-data-project`.
 
 Validation covers the generated starter, representative runtime examples,
-TypeScript checks of lesson examples, the production build, and all 66
+TypeScript checks of lesson examples, the production build, and all 68
 English/French routes. The full census analysis and the one-billion-row
 workload are not part of this validation.
 

@@ -9,8 +9,8 @@ const routes = files.map(toRoute).sort();
 const englishRoutes = routes.filter((route) => route.startsWith("/en"));
 const frenchRoutes = routes.filter((route) => route.startsWith("/fr"));
 
-assert(englishRoutes.length === 33, `Expected 33 English routes, found ${englishRoutes.length}.`);
-assert(frenchRoutes.length === 33, `Expected 33 French routes, found ${frenchRoutes.length}.`);
+assert(englishRoutes.length === 34, `Expected 34 English routes, found ${englishRoutes.length}.`);
+assert(frenchRoutes.length === 34, `Expected 34 French routes, found ${frenchRoutes.length}.`);
 
 const englishPaths = englishRoutes.map((route) => route.slice(3));
 const frenchPaths = frenchRoutes.map((route) => route.slice(3));
