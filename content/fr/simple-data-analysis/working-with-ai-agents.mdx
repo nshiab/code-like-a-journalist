@@ -1,0 +1,325 @@
+---
+title: Utiliser des agents d’IA avec la librairie Simple Data Analysis
+description: Utiliser la compétence Setup Data Project pour configurer un projet TypeScript et planifier une analyse des données sur les collisions routières à Toronto.
+---
+
+import { NoticeIntro, NoticeEnd } from "../../../components/Notices.jsx"
+import { Callout } from "nextra/components"
+
+# Utiliser des agents d’IA avec la librairie Simple Data Analysis
+
+Aujourd’hui, de nombreux agents d’IA écrivent du meilleur code que nous et le font plus vite. La responsabilité de vos conclusions vous revient toujours (et probablement pour très longtemps encore 😁), alors vous devez pouvoir vérifier le travail de l’agent.
+
+Si vous avez suivi quelques-unes de mes leçons, vous savez que j’aime commencer une analyse par une question claire. C’est, à mon avis, la façon la plus efficace de préciser ce qu’on veut savoir, ce qu’on doit mesurer et comment interpréter les résultats.
+
+J’ai créé la compétence `setup-data-project` pour vous aider à travailler de la même façon avec votre agent. Elle configure un nouveau projet de données et donne à l’agent des instructions qui s’appuient sur mes méthodes de travail. Mon objectif est de faciliter la vérification de l’analyse et de rendre les résultats faciles à comprendre et à expliquer.
+
+Dans cette leçon, je vous montrerai comment utiliser la compétence avec les données sur les collisions routières du portail de données ouvertes de Toronto. Nous allons formuler des questions auxquelles les données peuvent répondre, traiter les données efficacement et présenter les résultats sur une page Web avec des graphiques interactifs et une carte interactive.
+
+<NoticeIntro lang="fr" />
+
+## Installer la compétence
+
+Une compétence, ou *skill* en anglais, est un ensemble d'instructions que vous pouvez donner à votre agent de programmation pour une tâche récurrente. Avec `setup-data-project`, vous pouvez lui demander de préparer un projet TypeScript avec la [librairie Simple Data Analysis](https://github.com/nshiab/simple-data-analysis) (donnez-lui une étoile sur GitHub ⭐).
+
+Votre agent peut installer la compétence lui-même. Copiez le message ci-dessous et collez-le dans la conversation pour que la compétence soit disponible dans tous vos projets.
+
+```text
+Installe la compétence setup-data-project globalement à partir de ce dossier GitHub.
+https://github.com/nshiab/setup-data-project/tree/main/skills/setup-data-project
+```
+
+Si vous préférez, vous pouvez aussi l’installer à partir du terminal. Exécutez cette commande (Node.js 22.20 ou une version plus récente) et sélectionnez votre agent de programmation quand le programme vous le demande.
+
+```sh
+npx skills add nshiab/setup-data-project --skill setup-data-project --global
+```
+
+Pour une installation manuelle, copiez le [dossier de la compétence depuis GitHub](https://github.com/nshiab/setup-data-project/tree/main/skills/setup-data-project) dans le dossier où votre agent conserve ses compétences.
+
+## Lancer la compétence
+
+Une fois la compétence installée, vous devrez peut-être relancer votre agent de programmation pour qu’il la détecte. Ouvrez ensuite le dossier dans lequel vous voulez travailler. Lancez la compétence à partir du menu ou en utilisant la syntaxe de votre agent. Dans les exemples, j’utilise `/setup-data-project`. Votre agent peut utiliser une autre syntaxe, comme `@setup-data-project`.
+
+Pour essayer la compétence, téléchargez `Traffic Collisions - 4326.csv` depuis le [jeu de données sur les collisions routières du portail de données ouvertes de Toronto](https://open.toronto.ca/dataset/police-annual-statistical-report-traffic-collisions/). Glissez le CSV dans la conversation avec votre agent et envoyez ce message.
+
+```text
+/setup-data-project Aide-moi à analyser ces données.
+```
+
+Selon l’agent d’IA que vous utilisez, ça devrait ressembler à ceci.
+
+![Conversation avec un agent de programmation où le CSV des collisions routières de Toronto est joint au message qui lance setup-data-project.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-prompt.png)
+
+Votre agent exécutera alors la [librairie `setup-data-project`](https://github.com/nshiab/setup-data-project) pour créer les fichiers et les dossiers du projet et installer la [librairie `simple-data-analysis`](https://github.com/nshiab/simple-data-analysis). Il copiera ensuite le CSV dans le dossier `sda/data/` de votre projet, vous indiquera où il l’a enregistré et commencera à examiner les données.
+
+Une fois le projet configuré, l’agent organisera le travail en trois étapes.
+
+1. **Méthodologie.** Confirmer la provenance des données, examiner leur documentation et s’entendre sur des questions précises.
+2. **Traitement des données.** Préparer les données, effectuer l’analyse et vérifier les résultats.
+3. **Présentation.** Présenter les résultats dans le format de votre choix.
+
+Dans la réponse ci-dessous, l’agent commence par la méthodologie en me posant quelques questions sur les données.
+
+![L’agent confirme la configuration du projet, présente les trois étapes et pose des questions sur la source des données et la documentation disponible.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-reply.png)
+
+Comme l’agent vous l’a probablement indiqué dans sa première réponse, il a copié le CSV des collisions routières dans votre projet. Ouvrez le projet dans VS Code ou dans l’éditeur de votre choix. Vous pouvez aussi parcourir les fichiers dans votre agent s’il dispose d’un explorateur de fichiers. Vous verrez comment la [librairie `setup-data-project`](https://github.com/nshiab/setup-data-project) a organisé le projet (voir la [leçon sur la configuration](/simple-data-analysis/setup) pour les détails). Le CSV se trouve dans `sda/data/`.
+
+Deux autres fichiers méritent un coup d’œil. L’agent a créé `methodology/methodology.md` pour consigner les décisions au fil de l’analyse. Si vous ouvrez une nouvelle conversation dans le même projet, l’agent pourra lire ce fichier et reprendre le travail là où vous l’avez laissé. Le fichier `sda/main.ts` est le point d’entrée de l’analyse. C’est là que l’agent écrira le code qui lance le traitement des données.
+
+![L’Explorateur de VS Code montre le CSV des collisions à Toronto. Des flèches indiquent le script de départ et les notes de méthodologie ouverts dans l’éditeur.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-project.png)
+
+<Callout type="info" emoji="💡">
+
+Si vous voulez simplement configurer un nouveau projet, vous pouvez envoyer `/setup-data-project` seul.
+
+Pour savoir exactement ce que crée l’outil, explorez vous-même le dossier du projet ou consultez la [leçon sur la configuration](/simple-data-analysis/setup), qui présente les fichiers et les dossiers en détail.
+
+</Callout>
+
+## 1. Méthodologie
+
+Avant d’écrire du code, vous devez comprendre vos données et savoir ce que vous cherchez à découvrir. L’agent commence par vous aider à faire trois choses.
+
+- Comprendre ce que couvrent les données.
+- Définir les questions qui guideront votre analyse.
+- Déterminer les indicateurs qui vous aideront à répondre à ces questions.
+
+### Les données
+
+L’agent cherche d’abord à comprendre les données de votre projet. Comme on l’a vu plus haut, il commence par demander d’où vient le jeu de données, qui l’a publié et quelle documentation est disponible. La [page du portail de données ouvertes de Toronto](https://open.toronto.ca/dataset/police-annual-statistical-report-traffic-collisions/) répond à ses questions, alors je lui ai envoyé le lien.
+
+Si vous suivez l’exemple, envoyez la même réponse à votre agent.
+
+```text
+Voici d’où viennent les données.
+https://open.toronto.ca/dataset/police-annual-statistical-report-traffic-collisions/
+```
+
+Quand c’est possible, donnez à l’agent un lien vers la source des données. Il peut consulter la page, chercher des renseignements et de la documentation, puis vous proposer de conserver les fichiers utiles dans le projet.
+
+Ici, l’agent a trouvé le PDF de la documentation officielle du Service de police de Toronto et proposé de le télécharger dans `sda/data/`. Il m’a donné trois choix, `A`, `B` et `C`. Je vais taper `A` et appuyer sur `Entrée` pour approuver le résumé et télécharger le PDF.
+
+Les réponses de l’agent ci-dessous sont traduites de l’anglais.
+
+<AgentReply>
+
+**Documentation trouvée**
+
+La page du portail de données ouvertes de Toronto renvoie au PDF officiel du Service de police de Toronto, `PSDP_Open_Data_Documentation.pdf` (environ 722 Ko). En téléchargeant une copie dans `sda/data/`, nous pourrons consulter les définitions officielles, la signification de `NSA` et `N/R`, les règles de décalage des coordonnées et les limites connues des données déclarées.
+
+Dites-moi si le résumé du jeu de données doit être corrigé ou complété.
+
+**Méthodologie.** Ce résumé correspond-il à votre compréhension du jeu de données? Voulez-vous que je télécharge `PSDP_Open_Data_Documentation.pdf` dans `sda/data/` avant de définir vos questions d’analyse?
+
+- **A [Recommandé]** – Le résumé me convient. Téléchargez le PDF de la documentation officielle dans `sda/data/`.
+- **B** – Le résumé me convient. Passons directement aux questions d’analyse sans télécharger le PDF.
+- **C** – Je veux d’abord apporter des précisions ou ajouter du contexte sur le jeu de données.
+
+</AgentReply>
+
+<Callout type="info" emoji="💡">
+
+Pour que l’échange soit clair et efficace, l’agent indiquera l’étape en cours en gras, puis posera sa question. Chaque choix proposé portera une lettre (`A`, `B`, `C`, etc.), ce qui vous permet de répondre d’une seule lettre. 🏃
+
+</Callout>
+
+### Les questions
+
+Une fois que vous et l’agent avez la même compréhension des données, l’étape suivante consiste à formuler des questions claires pour guider l’analyse. Si vous êtes encore en train d’explorer le sujet, l’agent peut vous proposer quelques pistes. Si vous avez déjà un sujet en tête, il peut vous aider à formuler des questions précises. Il peut aussi proposer de diviser une question complexe en plusieurs questions plus simples pour faciliter le suivi et la vérification de l’analyse.
+
+Voici les pistes que l’agent m’a proposées. L’option B, **Usagers de la route vulnérables**, me semble intéressante. Je vais donc taper `B` et appuyer sur `Entrée` pour la choisir. Vous pouvez aussi écrire à l’agent pour lui proposer un autre sujet qui vous intéresse.
+
+<AgentReply>
+
+**Méthodologie.** Qu’aimeriez-vous examiner dans les données sur les collisions routières à Toronto?
+
+- **A – Tendances à long terme et après la pandémie.** Comment le nombre total de collisions, le nombre de collisions avec blessés et le nombre de décès ont-ils évolué de 2014 à 2025? Comment se compare le premier semestre de 2026?
+- **B – Usagers de la route vulnérables.** Comment les collisions impliquant des piétons, des cyclistes et des motocyclistes ont-elles évolué? À quelle fréquence causent-elles des blessures ou des décès par rapport aux autres collisions?
+- **C – Quand les collisions surviennent.** À quels mois, jours de la semaine et heures de la journée observe-t-on le plus de collisions, de blessures, de décès et de délits de fuite?
+- **D – Où les collisions se concentrent.** Quels quartiers et quelles intersections de Toronto comptent le plus de collisions, de blessures ou de décès parmi les collisions cartographiées?
+- **E – Un aperçu des tendances, des usagers vulnérables, des périodes et des lieux**, réparti en trois ou quatre questions précises.
+- **F – Autre sujet.** Dites-moi quelles questions vous avez en tête.
+
+</AgentReply>
+
+Après mon choix, l’agent a examiné les données et la documentation pour déterminer à quelles questions nous pouvions répondre au sujet des usagers de la route vulnérables. Il a d’abord expliqué les limites des données. Je reproduis ici la fin de sa réponse pour me concentrer sur les questions qu’il a proposées.
+
+L’option B me semble la plus logique, car elle limite l’analyse aux années complètes, de 2014 à 2025.
+
+<AgentReply>
+
+Pour que l’analyse reste claire et ciblée, je vous propose de diviser votre sujet en deux questions principales.
+
+1. **Question 1.** Comment le nombre annuel de collisions impliquant des piétons, des cyclistes et des motocyclistes a-t-il évolué à Toronto de 2014 à 2025?
+2. **Question 2.** À quelle fréquence les collisions impliquant des piétons, des cyclistes et des motocyclistes causent-elles des blessures ou des décès par rapport aux autres collisions de véhicules à moteur? Quelle proportion des collisions mortelles à Toronto implique ces usagers?
+
+**Méthodologie.** Quelle portée souhaitez-vous donner aux questions d’analyse?
+
+- A [Recommandé] – Retenir ces deux questions pour les années complètes de 2014 à 2025 et comparer les premiers semestres de 2014 à 2026 pour situer les données de 2026.
+- B – Retenir ces deux questions pour les années 2014 à 2025 seulement (exclure les données partielles de 2026).
+- C – Retenir ces deux questions et en ajouter une troisième sur les **moments et les lieux** où les collisions impliquant des usagers de la route vulnérables sont les plus fréquentes (saisons, heures de la journée et quartiers).
+- D – Retenir ces deux questions et en ajouter une troisième sur les collisions avec **délit de fuite** impliquant des usagers de la route vulnérables.
+- E – Autre chose. Indiquez-moi les questions précises sur lesquelles vous souhaitez vous concentrer.
+
+</AgentReply>
+
+### Les indicateurs
+
+Maintenant que nous avons deux questions claires, il faut décider quoi mesurer dans les données pour y répondre. J’appelle ces mesures des **indicateurs**. Pour chaque question, l’agent s’appuie sur les données et la documentation pour proposer des indicateurs (et en préciser les limites).
+
+L’agent a aussi expliqué comment il compterait les collisions impliquant plusieurs catégories d’usagers. Chaque collision compte une fois dans chacune des catégories concernées et une fois dans le total combiné. L’agent présente séparément les collisions dont les catégories d’usagers sont inconnues et calcule les pourcentages à partir des collisions où elles sont connues. Voici un extrait de sa réponse.
+
+<AgentReply>
+
+**Question 1. Comment le nombre annuel de collisions impliquant des piétons, des cyclistes et des motocyclistes a-t-il évolué à Toronto de 2014 à 2025?**
+
+- **Indicateurs.** Nombre annuel de collisions par catégorie d’usagers (2014–2025), proportion annuelle des collisions dont la catégorie d’usagers est connue qui impliquent des usagers de la route vulnérables, variations en pourcentage (2014–2025 et 2019–2025) et nombre annuel de collisions avec blessures ou décès et de collisions mortelles pour chaque catégorie d’usagers vulnérables.
+- **Limites.** Faute de données sur le nombre de déplacements ou les distances parcourues, l’évolution du nombre de collisions ne permet pas de distinguer l’effet du volume de déplacements de celui du risque par déplacement. Les lignes où la catégorie d’usagers est codée `N/R` sont particulièrement nombreuses en 2018 (2 171) et en 2019 (1 358), ce qui pourrait légèrement sous-estimer le nombre de collisions par catégorie pour ces deux années.
+
+**Question 2. À quelle fréquence les collisions impliquant des piétons, des cyclistes et des motocyclistes causent-elles des blessures ou des décès par rapport aux autres collisions de véhicules à moteur? Quelle proportion des collisions mortelles à Toronto implique ces usagers?**
+
+- **Indicateurs.** Proportions de collisions avec blessures ou décès et de collisions mortelles par catégorie d’usagers (2014–2025), nombre total de décès associés à chaque catégorie, part de chaque catégorie dans l’ensemble des collisions, dans les collisions avec blessures ou décès et dans les collisions mortelles, et rapports de ces taux par rapport à ceux des autres collisions de véhicules à moteur.
+- **Limites.** Les données indiquent les catégories d’usagers impliquées dans chaque collision. La catégorie d’usager des personnes blessées ou tuées reste inconnue dans ces données. Le Service de police de Toronto publie un autre jeu de données, Killed or Seriously Injured, qui précise le rôle de chaque victime si vous souhaitez l’ajouter à l’analyse. La colonne `INJURY_COLLISIONS` indique la présence de blessures. Leur gravité et le nombre de personnes blessées restent inconnus. Les incidents mineurs sans blessure impliquant des piétons ou des cyclistes sont probablement moins souvent déclarés que les collisions automobiles avec dommages matériels. La proportion de collisions avec blessures pourrait donc paraître plus élevée parmi les collisions déclarées qui impliquent des usagers vulnérables.
+
+**Méthodologie.** Ce plan vous convient-il, y compris les indicateurs, les règles pour les collisions qui concernent plusieurs catégories ou dont la catégorie est inconnue, et les limites? Si oui, je peux le consigner dans `methodology.md` et passer au traitement des données.
+
+- A [Recommandé] – Oui, approuvez cette méthodologie et commencez le traitement des données.
+- B – Approuvez les deux questions et cherchez aussi du contexte sur le Web ou dans le portail de données ouvertes de Toronto avant de poursuivre, par exemple le jeu de données KSI du Service de police de Toronto ou des rapports sur la sécurité routière.
+- C – Ajustons d’abord les indicateurs, les définitions ou les règles. Dites-moi ce que vous souhaitez changer.
+
+</AgentReply>
+
+Les indicateurs proposés me conviennent. Je réponds donc `A` pour approuver la méthodologie et passer au traitement des données.
+
+Une fois la méthodologie approuvée, l’agent met automatiquement à jour `methodology.md` pour y consigner nos décisions. Si j’ouvre une nouvelle conversation dans le même projet, même avec un autre agent ou modèle, celui-ci pourra lire le fichier pour savoir exactement ce que j’ai approuvé et reprendre le travail là où je l’ai laissé. Je peux aussi consulter ce fichier pour revoir le plan et vérifier nos décisions. Ouvrez `methodology.md` dans votre projet pour voir tout ce que nous avons déjà rassemblé. 🔎
+
+## 2. Traitement des données
+
+Une fois que vous et l’agent êtes d’accord sur les questions d’analyse et la façon d’y répondre, l’agent commence à écrire le code. Il l’organise comme je le fais dans mes propres projets. Dans le fichier principal, `sda/main.ts`, des commentaires indiquent à quelle question répond chaque partie du code. Ce fichier fait appel aux fonctions du dossier `sda/helpers/` pour préparer les données et calculer les indicateurs, entre autres.
+
+L’agent cherche à produire du code facile à lire et à vérifier. Il privilégie les méthodes de Simple Data Analysis que nous avons utilisées dans les leçons sur les [données tabulaires](/simple-data-analysis/tabular-data), les [données géospatiales](/simple-data-analysis/geospatial-data) et la [visualisation de données](/simple-data-analysis/dataviz). Ouvrez quelques fichiers dans le dossier `sda/helpers/`. Si vous avez suivi ces leçons, vous devriez comprendre assez vite ce que fait l’agent en parcourant le code.
+
+![Analyse des collisions routières à Toronto dans VS Code. Des flèches pointent vers les fichiers du dossier helpers et les commentaires qui indiquent les deux questions dans main.ts.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-data-processing.png)
+
+Comme le code est organisé par question d’analyse et divisé en fonctions, vous pouvez suivre le traitement et vérifier le code ligne par ligne au besoin. Vous verrez aussi un dossier `sda/test/`. L’agent y reprend la structure du code pour que vous puissiez repérer le test associé à chaque fichier. Par exemple, dans mon projet, le fichier `sda/helpers/classifyCollisions.ts` est testé dans `sda/test/helpers/classifyCollisions.test.ts`.
+
+Ces tests aident à repérer les bogues pendant l’analyse. Ils permettent aussi de vérifier que le code existant fonctionne toujours si vous changez d’angle, ajoutez une question ou explorez un nouveau sujet.
+
+Une fois que le code s’exécute correctement, l’agent présente les résultats et explique les limites de l’analyse dans la conversation. Ça peut faire beaucoup de texte à parcourir dans une fenêtre de clavardage. À la fin de sa réponse, l’agent devrait vous demander si les résultats vous conviennent et si vous êtes prêt à passer à l’étape suivante, la présentation. Vous pourrez alors lui demander de présenter les résultats dans un format plus agréable à explorer.
+
+Voici, par exemple, ce que l’agent me demande après avoir présenté tous les résultats et expliqué leurs limites. Je vais répondre `A` pour passer à la présentation.
+
+<AgentReply>
+
+**Traitement des données.** Ces résultats et leurs limites vous semblent-ils exacts et complets? Souhaitez-vous apporter des ajustements avant de passer à la présentation?
+
+- A [Recommandé] – Les résultats me conviennent. Consignons cette étape dans un commit Git et passons à la présentation.
+- B – J’aimerais faire une vérification supplémentaire ou ajuster l’analyse. Dites-moi ce qu’il faut vérifier.
+
+</AgentReply>
+
+Au passage, l’agent ajoute automatiquement tous les résultats et les nouvelles limites à `methodology.md`, où il garde une trace de son travail. Jetez-y de nouveau un coup d’œil pour voir comment l’analyse a évolué.
+
+Vous devriez maintenant voir une section **Résumé des résultats** (« Summary of findings » dans la capture) au début du fichier. Plus bas, chaque question a sa propre sous-section **Résultats** (« Findings »), où vous trouverez les résultats de nos calculs.
+
+![Extrait du fichier methodology.md montrant le résumé des résultats de l’analyse des collisions routières à Toronto.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-findings.png)
+
+## 3. Présentation
+
+Nous nous sommes entendus sur la méthodologie, nous avons fait l’analyse et nous avons maintenant les résultats. Il reste à décider comment les présenter. Voici ce que l’agent propose.
+
+<AgentReply>
+
+**Présentation.** Comment souhaitez-vous présenter les résultats?
+
+- A – **Affichage dans le terminal.** Les réponses et les tableaux s’affichent dans le terminal. Des graphiques statiques peuvent aussi être enregistrés dans `sda/output/`.
+- B – **Document Markdown.** Les résultats sont consignés dans `methodology.md`, avec des graphiques statiques et des tableaux intégrés.
+- C – **Site Web.** Une page Web, un tableau de bord ou une visualisation interactive dans `src/site/`.
+- D – **Autre.** Si vous avez un autre format en tête, dites-moi lequel vous préférez.
+
+</AgentReply>
+
+Selon vos besoins, les réponses et les tableaux dans le terminal pourraient suffire. Vous pourriez aussi garder les résultats dans `methodology.md` et y ajouter quelques graphiques et tableaux. Vous pouvez enfin demander à l’agent de présenter les résultats sur une page Web.
+
+C’est l’option que je choisis ici en répondant `C`. Une page Web bien organisée peut aider à saisir rapidement les principaux résultats. Elle donne aussi aux lecteurs la possibilité d’explorer les données eux-mêmes. Par exemple, des filtres, des boutons ou des menus déroulants dans un graphique peuvent leur permettre d’examiner un groupe ou une période en particulier.
+
+Quand vous demandez un site Web, l’agent commence par relire `methodology.md` pour préparer le plan de la page. Il vous invite à examiner ce plan pour que vous puissiez suggérer des changements ou l’approuver. Voici, par exemple, le plan que l’agent a proposé pour la page Web que je lui ai demandée.
+
+<AgentReply>
+
+Avant de créer le site dans `src/site/`, voici le plan que je propose pour une page unique à partir de `methodology.md`.
+
+1. **En-tête.** Titre, nom de l’auteur (et coordonnées facultatives), liens vers la source des données et la documentation, date et heure de la dernière mise à jour et modèles d’IA utilisés (`Gemini 4 Neon`).
+2. **Résumé des résultats.** Principaux constats en langage clair et chiffres clés pour les deux questions d’analyse.
+3. **Préparation des données.** Aperçu des règles de nettoyage communes pour la période de 2014 à 2025. Ces règles couvrent l’exclusion des données partielles de 2026, le regroupement des collisions avec blessures et des collisions mortelles, ainsi que le traitement des collisions qui concernent plusieurs catégories d’usagers ou dont la catégorie est inconnue.
+4. **Question 1. Comment le nombre annuel de collisions impliquant des piétons, des cyclistes et des motocyclistes a-t-il évolué à Toronto de 2014 à 2025?**
+   - Réponse courte et données à l’appui.
+   - Graphique à courbes réalisé avec Observable Plot qui s’adapte à la taille de l’écran (2014–2025) et tableaux triables des résultats annuels et des variations entre périodes.
+   - Panneau **Méthodologie** replié par défaut (indicateurs, méthode et limites).
+5. **Question 2. À quelle fréquence les collisions impliquant des piétons, des cyclistes et des motocyclistes causent-elles des blessures ou des décès par rapport aux autres collisions de véhicules à moteur? Quelle proportion des collisions mortelles à Toronto implique ces usagers?**
+   - Réponse courte et données à l’appui.
+   - Un ou plusieurs graphiques comparatifs réalisés avec Observable Plot qui s’adaptent à la taille de l’écran et un tableau triable qui présente la gravité des collisions (y compris celles dont la catégorie d’usagers est inconnue).
+   - Panneau **Méthodologie** replié par défaut (indicateurs, méthode et limites).
+6. **Pied de page.** Crédits du projet pour `setup-data-project` et `simple-data-analysis`.
+
+</AgentReply>
+
+Le plan me convient, alors je l’approuve. L’agent me demande ensuite quel nom afficher sur la page pour signer l’analyse. Vous pouvez lui donner votre nom et tout autre renseignement que vous souhaitez y faire figurer.
+
+Après avoir reçu les renseignements pour la signature, l’agent commence à créer la page. Il lance un serveur local et ouvre un aperçu qui se met à jour au fil de son travail. Voici à quoi ressemblait mon aperçu au début.
+
+![La conversation avec l’agent s’affiche à côté d’un premier aperçu dans le navigateur, avec le titre du rapport sur les collisions routières à Toronto et un message indiquant que le rapport est en cours de création.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-site-preview.png)
+
+Quelques minutes plus tard, j’avais un site Web complet. La page s’ouvre sur une introduction, suivie d’un résumé des résultats et d’une section pour chaque question d’analyse. Vous pouvez parcourir rapidement les principaux constats, puis explorer les résultats de chaque question à l’aide des graphiques interactifs.
+
+Un coup d’œil au résumé des résultats suffit pour voir deux constats frappants que cette démarche a permis de dégager.
+
+- Les collisions impliquant des cyclistes ont augmenté, tandis que celles impliquant des piétons et des motocyclistes ont diminué.
+- Parmi les collisions où les catégories d’usagers sont connues, les usagers de la route vulnérables étaient impliqués dans 4,7 % des collisions et 74,1 % des collisions mortelles.
+
+![Le rapport final sur les collisions routières à Toronto, avec le titre, quatre chiffres clés et un résumé des résultats.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-site.png)
+
+Comme nous sommes sur une page Web, l’agent peut rendre les graphiques interactifs. Dans le graphique de la première question, je peux choisir quelles collisions compter et quelles catégories d’usagers afficher. Je peux, par exemple, me concentrer sur les collisions mortelles impliquant des cyclistes ou comparer les tendances des trois groupes.
+
+![Graphique à courbes de la première question sur les collisions annuelles de 2014 à 2025, avec des boutons pour changer d’indicateur et des cases à cocher pour les piétons, les cyclistes et les motocyclistes.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-chart-filters.png)
+
+Une fois la page créée, vous pouvez continuer d’affiner votre analyse. Par exemple, le jeu de données de Toronto contient des coordonnées géographiques, alors j’ai demandé à mon agent si on pouvait les utiliser.
+
+```text
+Je me demande s’il serait possible de créer une carte interactive.
+```
+
+L’agent a proposé d’ajouter une troisième question d’analyse.
+
+<AgentReply>
+
+**Question 3.** Où se concentrent les collisions et les collisions mortelles impliquant des usagers de la route vulnérables à Toronto de 2014 à 2025?
+
+</AgentReply>
+
+J’ai accepté, puis nous avons discuté des indicateurs à utiliser et de la façon de tenir compte des limites des données. Quelques minutes plus tard, l’agent avait ajouté une section avec une carte interactive, consigné cet ajout dans `methodology.md` et écrit de nouvelles fonctions dans `sda/helpers/` que je peux ouvrir et vérifier au besoin.
+
+![Carte interactive des collisions mortelles impliquant des usagers de la route vulnérables à Toronto. Une fenêtre affiche deux collisions près d’une intersection dans Wexford/Maryvale.](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions-map.png)
+
+Un autre avantage de la compétence `setup-data-project` est qu’elle guide l’agent dans la création d’un site statique dans `src/site/`. Les graphiques et les filtres fonctionnent dans le navigateur. L’hébergeur a donc seulement besoin de servir les fichiers. Pour publier le site facilement et à faible coût, il suffit de déposer le contenu du dossier chez un hébergeur de sites statiques, comme je l’ai fait ici. Suivez le lien ci-dessous pour essayer le rapport.
+
+[Explorer le rapport interactif sur les collisions routières à Toronto (en anglais)](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions/index.html)
+
+Vous pouvez aussi compresser le dossier `src/site/` en ZIP et l’envoyer à un collègue. Il peut le décompresser et double-cliquer sur `index.html` pour ouvrir le rapport directement dans son navigateur, sans lancer de serveur local. La carte a besoin d’une connexion Internet pour charger la librairie de cartographie et le fond de carte.
+
+[Télécharger le site en format ZIP (en anglais)](/assets/simple-data-analysis/working-with-ai-agents/toronto-collisions.zip)
+
+## Conclusion
+
+Et voilà ! On est partis d’un fichier CSV et on a maintenant un rapport interactif. 📊
+
+Les agents d’IA peuvent faire beaucoup de choses. Sans consignes claires, vous risquez de passer beaucoup de temps à comprendre ce qu’ils ont fait et à vérifier si leurs résultats sont exacts. C’est pour ça que j’ai créé la compétence `setup-data-project`. Elle nous aide, l’agent et moi, à rester concentrés sur les mêmes questions d’analyse et me permet de garder une trace du travail pour le vérifier au fur et à mesure.
+
+Quand on commence une nouvelle analyse, c’est tentant de se mettre tout de suite à coder. Les agents ont le même réflexe. La compétence vous oblige à prendre un moment pour réfléchir aux questions auxquelles vous voulez vraiment répondre. Vous pouvez ainsi vous concentrer sur les données dont vous avez besoin et passer moins de temps à fouiller dans le reste.
+
+Si vous n’avez pas encore essayé les autres leçons du chapitre, commencez par [Configuration](/simple-data-analysis/setup), puis passez à [Données tabulaires](/simple-data-analysis/tabular-data), [Données géospatiales](/simple-data-analysis/geospatial-data) et [Visualiser des données](/simple-data-analysis/dataviz). Vous configurerez un projet avec [`setup-data-project`](https://github.com/nshiab/setup-data-project) (la librairie utilisée par la compétence) et pourrez essayer [`simple-data-analysis`](https://github.com/nshiab/simple-data-analysis), la librairie que je maintiens. Elle est facile à utiliser et rapide. Ça vaut le coup de l’essayer !
+
+Amusez-vous bien ! 🤖
+
+<NoticeEnd lang="fr" />
